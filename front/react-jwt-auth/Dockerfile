@@ -1,7 +1,7 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install --legacy-peer-deps --no-audit --no-fund
 COPY . .
 ARG REACT_APP_API_URL=http://localhost:4000
 ENV REACT_APP_API_URL=$REACT_APP_API_URL
