@@ -1,7 +1,7 @@
 FROM node:20-alpine
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm install --omit=dev --legacy-peer-deps --no-audit --no-fund
 COPY . .
 EXPOSE 4000
 CMD ["node", "server.js"]
