@@ -1,0 +1,5 @@
+.git
+node_modules
+front/react-jwt-auth/node_modules
+front/react-jwt-auth/build
+npm-debug.log

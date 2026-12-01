@@ -2,6 +2,10 @@
 
 Nodejs Crud App with MongoDB
 
+## Docker
+
+Levanta frontend, API y MongoDB con `docker compose up -d --build`. El frontend queda en http://localhost:3000 y la API en http://localhost:4000. Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para configurar el runner local de GitHub Actions y el despliegue automático en cada push a `main` o `master`.
+
 ---
 ## Requirements
 

@@ -1,0 +1,16 @@
+name: Build and deploy on the local runner
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, local-deploy]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and deploy containers
+        run: docker compose up -d --build --remove-orphans
+      - name: Show deployed services
+        run: docker compose ps

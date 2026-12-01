@@ -17,7 +17,7 @@ export const db = () => {
 
     mongoose.connect(DB_URL,{useNewUrlParser: true ,
         useUnifiedTopology: true,
-    autoIndex: true,});
+    autoIndex: true,}).catch((err) => console.error('MongoDB connection failed:', err));
 
     mongoose.connection.on('connected', function(){
         console.log(connected("Mongoose default connection is open to ", DB_URL));
