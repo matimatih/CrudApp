@@ -14,12 +14,11 @@ jobs:
         env:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
-        shell: bash
+        shell: pwsh
         run: |
-          if [ -z "$JWT_SECRET" ]; then
-            echo "Configure the JWT_SECRET Actions secret before deploying."
-            exit 1
-          fi
+          if ([string]::IsNullOrWhiteSpace($env:JWT_SECRET)) {
+            throw "Configure the JWT_SECRET Actions secret before deploying."
+          }
           docker compose up -d --build --remove-orphans
       - name: Show deployed services
         run: docker compose ps
