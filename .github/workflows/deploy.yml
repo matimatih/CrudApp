@@ -11,6 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and deploy containers
-        run: docker compose up -d --build --remove-orphans
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
+        shell: bash
+        run: |
+          if [ -z "$JWT_SECRET" ]; then
+            echo "Configure the JWT_SECRET Actions secret before deploying."
+            exit 1
+          fi
+          docker compose up -d --build --remove-orphans
       - name: Show deployed services
         run: docker compose ps
