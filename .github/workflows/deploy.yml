@@ -14,7 +14,7 @@ jobs:
         env:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
-        shell: pwsh
+        shell: powershell
         run: |
           if ([string]::IsNullOrWhiteSpace($env:JWT_SECRET)) {
             throw "Configure the JWT_SECRET Actions secret before deploying."
